@@ -74,3 +74,13 @@ The database for this service is hosted in a MongoDB instance, which is run in a
      - `signature` (string): The signature of the user.
      - `expirationDate` (Date): The timestamp of the expiration date of the subscription.
      - `createdAt` (Date): The timestamp of the promotion code creation.
+
+7. Subscription Info Collection for User
+   - Collection Name: `subscriptionInfo`
+   - Index: `{ userEmail: 1, userName: 1, subscriptionInfo: 1 }`
+   - Unique: `true`
+   - Items:
+     - `userEmail` (string): The email of the user.
+     - `userName` (string): (Optional) The name of the user.
+     - `subscriptionInfo` (string): (Optional) The subscription information of the user.
+     - `createdAt` (Date): The timestamp of the subscription info creation.

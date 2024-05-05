@@ -1,6 +1,6 @@
 # REST API Endpoints for PhotoEditor Server
 
-- Last Modified: 2024-05-02
+- Last Modified: 2024-05-04
 - Author: Phill Weston
 
 ## Introduction
@@ -12,8 +12,14 @@ This document provides the list of endpoints for the PhotoEditor server, which i
 - [REST API Endpoints for PhotoEditor Server](#rest-api-endpoints-for-photoeditor-server)
   - [Introduction](#introduction)
   - [Table of Contents](#table-of-contents)
+  - [TODO](#todo)
   - [Test Endpoints](#test-endpoints)
   - [Basic Endpoints](#basic-endpoints)
+
+## TODO
+
+- [ ] Encryption required.
+- [ ] API Endpoints for future features.
 
 ## Test Endpoints
 
@@ -188,7 +194,7 @@ This document provides the list of endpoints for the PhotoEditor server, which i
     - Activates the entire functionality of the application.
     - Request Body:
         - `userId`: The user ID (same as the `ANDROID_ID`).
-        - `transactionHash`: The transaction hash which is served as the activation code.
+        - `signature`: The signature of the user.
     - Response:
         - `code`: The status code of the request.
         - `status`: The status of the request.
@@ -264,5 +270,38 @@ This document provides the list of endpoints for the PhotoEditor server, which i
         "code": 0,
         "status": "success",
         "message": "Keywords uploaded successfully."
+    }
+    ```
+- `GET /auth/get-challenge`
+    - Get the challenge for the user to sign.
+    - Request Parameters:
+        - None
+    - Response:
+        - `code`: The status code of the request.
+        - `status`: The status of the request.
+        - `message`: The message of the request.
+    - Example:
+    ```json
+    {
+        "code": 0,
+        "status": "success",
+        "message": "Challenge generated successfully."
+    }
+    ```
+- `POST /auth/verify-challenge`
+    - Verify the challenge signed by the user.
+    - Request Body:
+        - `signature`: The signature of the user.
+        - `publicAddress`: The public address of the user.
+    - Response:
+        - `code`: The status code of the request.
+        - `status`: The status of the request.
+        - `message`: The message of the request.
+    - Example:
+    ```json
+    {
+        "code": 0,
+        "status": "success",
+        "message": "Challenge verified successfully."
     }
     ```
