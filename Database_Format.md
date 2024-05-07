@@ -34,7 +34,7 @@ The database for this service is hosted in a MongoDB instance, which is run in a
    - Items:
      - `userId` (string): The ID of the user.
      - `userAddress` (string): The address of the user.
-     - `textJSON` (Object): The JSON text of the image.
+     - `textJSON` (Object|null): The JSON text of the image, null if not available.
      - `createdAt` (Date): The timestamp of the airdrop claim.
 
 3. Clipboard Info Collection for User

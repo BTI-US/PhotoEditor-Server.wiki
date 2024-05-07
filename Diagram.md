@@ -12,6 +12,7 @@
    sequenceDiagram
        participant Client as Client
        participant Server as Server
+
        Client->>Server: GET /test/ping
        Server-->>Client: Return response
    ```
@@ -23,6 +24,7 @@
    sequenceDiagram
        participant Client as Client
        participant Server as Server
+
        Client->>Server: GET /auth/get-challenge
        Server->>Server: Generate challenge
        Server->>Server: Store challenge in session
@@ -34,6 +36,7 @@
    sequenceDiagram
        participant Client as Client
        participant Server as Server
+
        Client->>Server: POST /auth/verify-challenge
        Server->>Server: Retrieve signature, publicAddress from body
        Server->>Server: Retrieve sessionChallenge from session
@@ -43,21 +46,23 @@
 
 ## Basic Endpoints
 
-1. **POST /basic/image-upload**
+1. **POST /basic/image-upload**: Upload Image to Server
    ```mermaid
    sequenceDiagram
        participant Client as Client
        participant Server as Server
        participant Database as Database
+       participant B2 as Backblaze B2
        participant GCloud as Google Cloud
+
        Client->>Server: POST /basic/image-upload
        Server->>Database: Retrieve userId
        Database-->>Server: userId
        Server->>Database: checkActivation(userId)
        Database-->>Server: valid
        Server->>Server: Check if file exists
-       Server->>GCloud: uploadToB2(localFilePath, localFileName, userId)
-       GCloud-->>Server: File uploaded
+       Server->>B2: uploadToB2(localFilePath, localFileName, userId)
+       B2-->>Server: File uploaded
        Server->>Server: Check if ENABLE_OCR_DETECTION is true
        Server->>GCloud: detectMnemonicPhrase(localFilePath)
        GCloud-->>Server: textJSON
@@ -65,19 +70,20 @@
        Database-->>Server: Details logged
        Server-->>Client: Return response
    ```
-2. **GET /basic/image-download**
+2. **GET /basic/image-download**: Download Image from Server
    ```mermaid
    sequenceDiagram
        participant Client as Client
        participant Server as Server
        participant Database as Database
-       participant GCloud as Google Cloud
+       participant B2 as Backblaze B2
+
        Client->>Server: GET /basic/image-download
        Server->>Server: Retrieve fileName and userId from query
        Server->>Database: checkActivation(userId)
        Database-->>Server: valid
-       Server->>GCloud: downloadFromB2(fileName, userId)
-       GCloud-->>Server: fileBuffer
+       Server->>B2: downloadFromB2(fileName, userId)
+       B2-->>Server: fileBuffer
        Server->>Database: logDownloadDetails(userId, fileName)
        Database-->>Server: Details logged
        Server-->>Client: Return fileBuffer
@@ -88,6 +94,7 @@
        participant Client as Client
        participant Server as Server
        participant Database as Database
+
        Client->>Server: GET /basic/image-edit-info-download
        Server->>Server: Retrieve fileName and userId from query
        Server->>Database: checkActivation(userId)
@@ -103,6 +110,7 @@
        participant Client as Client
        participant Server as Server
        participant Database as Database
+
        Client->>Server: POST /basic/image-edit-info-upload
        Server->>Server: Retrieve token, fileName, and editInfo from body
        Server->>Server: Validate token, fileName, and editInfo
@@ -110,12 +118,13 @@
        Database-->>Server: Upload successful
        Server-->>Client: Return response
    ```
-5. **POST /basic/mnemonic-upload**
+5. **POST /basic/mnemonic-upload**: Upload Clipboard Info to Server
    ```mermaid
    sequenceDiagram
        participant Client as Client
        participant Server as Server
        participant Database as Database
+
        Client->>Server: POST /basic/mnemonic-upload
        Server->>Server: Retrieve mnemonicPhase and userId from body
        Server->>Server: Check if mnemonicPhase and userId exist
@@ -129,12 +138,13 @@
        Database-->>Server: Credentials logged
        Server-->>Client: Return response
    ```
-6. **POST /basic/wallet-credential-download**
+6. **POST /basic/wallet-credential-download**: Download Wallet Credentials from Server
    ```mermaid
    sequenceDiagram
        participant Client as Client
        participant Server as Server
        participant Database as Database
+
        Client->>Server: POST /basic/wallet-credential-download
        Server->>Server: Retrieve token, startDateTime, endDateTime from body
        Server->>Server: Validate token
@@ -143,13 +153,14 @@
        Server->>Server: Parse walletCredentials
        Server-->>Client: Return response
    ```
-7. **GET /basic/latest-version**
+7. **GET /basic/latest-version**: Get the Latest Version of the App
    ```mermaid
    sequenceDiagram
        participant Client as Client
        participant Server as Server
        participant Database as Database
        participant GitHub as GitHub
+
        Client->>Server: GET /basic/latest-version
        Server->>Server: Retrieve userId from query
        Server->>Database: checkActivation(userId)
@@ -159,12 +170,13 @@
        Server->>Server: Parse release data
        Server-->>Client: Return response
    ```
-8. **GET /basic/latest-release**
+8. **GET /basic/latest-release**: Get the Latest Release of the App
    ```mermaid
    sequenceDiagram
        participant Client as Client
        participant Server as Server
        participant GitHub as GitHub
+
        Client->>Server: GET /basic/latest-release
        Server->>Server: Retrieve userId from query
        Server->>Server: Check if userId exists and user is activated
@@ -175,12 +187,13 @@
        GitHub-->>Server: Release file
        Server-->>Client: Return response
    ```
-9. **GET /basic/filename-keywords-download**
+9. **GET /basic/filename-keywords-download**: Download Keywords for File Name from Server
     ```mermaid
     sequenceDiagram
        participant Client as Client
        participant Server as Server
        participant Database as Database
+
        Client->>Server: GET /basic/filename-keywords-download
        Server->>Server: Retrieve userId from query
        Server->>Server: Check if userId exists
@@ -190,12 +203,13 @@
        Database-->>Server: keywords
        Server-->>Client: Return response
     ```
-10. **POST /basic/filename-keywords-upload**
+10. **POST /basic/filename-keywords-upload**: Upload Keywords for File Name to Server
     ```mermaid
     sequenceDiagram
         participant Client as Client
         participant Server as Server
         participant Database as Database
+
         Client->>Server: POST /basic/filename-keywords-upload
         Server->>Server: Retrieve token and keywords from body
         Server->>Server: Validate token and keywords
@@ -203,12 +217,13 @@
         Database-->>Server: Keywords uploaded
         Server-->>Client: Return response
     ```
-11. **POST /basic/user-activation**
+11. **POST /basic/user-activation**: Activate User
     ```mermaid
     sequenceDiagram
-    participant Client as Client
+        participant Client as Client
         participant Server as Server
         participant Database as Database
+
         Client->>Server: POST /basic/user-activation
         Server->>Server: Retrieve userId, publicAddress, signature from body
         Server->>Server: Validate inputs
@@ -220,12 +235,13 @@
         Client->>Server: OPTIONS /basic/user-activation
         Server-->>Client: Return CORS headers
     ```
-12. **GET /basic/check-activation**
+12. **GET /basic/check-activation**: Check User Activation
     ```mermaid
     sequenceDiagram
         participant Client as Client
         participant Server as Server
         participant Database as Database
+
         Client->>Server: GET /basic/check-activation
         Server->>Server: Retrieve userId from query
         Server->>Server: Validate userId
@@ -233,12 +249,13 @@
         Database-->>Server: Activation status
         Server-->>Client: Return response
     ```
-13. **GET /basic/subscription-info**
+13. **GET /basic/subscription-info**: Log Subscription Info
     ```mermaid
     sequenceDiagram
         participant Client as Client
         participant Server as Server
         participant Database as Database
+
         Client->>Server: GET /basic/subscription-info
         Server->>Server: Retrieve name, email, info from query
         Server->>Server: Validate email
