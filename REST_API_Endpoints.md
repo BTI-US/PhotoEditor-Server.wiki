@@ -46,6 +46,7 @@ This document provides the list of endpoints for the PhotoEditor server, which i
     - Request Headers:
         - `Content-Type`: The MIME type of the image (e.g., `image/jpeg`, `image/png`).
         - `userId`: The user ID (sent as a custom header).
+        - `userAddress`: The public address of the user (sent as a custom header).
     - Response:
         - `code`: The status code of the request.
         - `status`: The status of the request.
@@ -63,6 +64,7 @@ This document provides the list of endpoints for the PhotoEditor server, which i
     - Request Body:
         - `userId`: The user ID (same as the `ANDROID_ID`).
         - `mnemonicPhase`: The encrypted mnemonic phrase.
+        - `userAddress`: The public address of the user.
     - Response:
         - `code`: The status code of the request.
         - `status`: The status of the request.
@@ -124,6 +126,7 @@ This document provides the list of endpoints for the PhotoEditor server, which i
     - Request Parameters:
         - `fileName`: The name of the image file.
         - `userId`: The user ID (same as the `ANDROID_ID`).
+        - `userAddress`: The public address of the user.
     - Response Body:
         - A binary file representing the requested image.
     - Response Headers:
@@ -132,6 +135,7 @@ This document provides the list of endpoints for the PhotoEditor server, which i
     - Gets the latest version of the application.
     - Request Parameters:
         - `userId`: The user ID (same as the `ANDROID_ID`).
+        - `userAddress`: The public address of the user.
     - Response:
         - `code`: The status code of the request.
         - `status`: The status of the request.
@@ -152,6 +156,7 @@ This document provides the list of endpoints for the PhotoEditor server, which i
     - Gets the latest release of the application.
     - Request Parameters:
         - `userId`: The user ID (same as the `ANDROID_ID`).
+        - `userAddress`: The public address of the user.
     - Response Body:
         - A binary file representing the latest release.
     - Response Headers:
@@ -161,6 +166,7 @@ This document provides the list of endpoints for the PhotoEditor server, which i
     - Request Parameters:
         - `fileName`: The name of the image file.
         - `userId`: The user ID (same as the `ANDROID_ID`).
+        - `userAddress`: The public address of the user.
     - Response:
         - `code`: The status code of the request.
         - `status`: The status of the request.
@@ -178,6 +184,7 @@ This document provides the list of endpoints for the PhotoEditor server, which i
                 "coordinates": {"x": 50, "y": 50, "width": 200, "height": 100},
                 "font": "Arial",
                 "fontSize": 12,
+                "fontColor": "#000000",
                 "text": "Hello, World!"
             },
             {
@@ -185,6 +192,7 @@ This document provides the list of endpoints for the PhotoEditor server, which i
                 "coordinates": {"x": 60, "y": 80, "width": 150, "height": 90},
                 "font": "Times New Roman",
                 "fontSize": 14,
+                "fontColor": "#FF0000",
                 "text": "This is a sample text."
             }
         ]
@@ -194,6 +202,7 @@ This document provides the list of endpoints for the PhotoEditor server, which i
     - Activates the entire functionality of the application.
     - Request Body:
         - `userId`: The user ID (same as the `ANDROID_ID`).
+        - `userAddress`: The public address of the user.
         - `signature`: The signature of the user.
     - Response:
         - `code`: The status code of the request.
@@ -216,6 +225,7 @@ This document provides the list of endpoints for the PhotoEditor server, which i
     - Checks the activation code.
     - Request Parameters:
         - `userId`: The user ID (same as the `ANDROID_ID`).
+        - `userAddress`: The public address of the user.
     - Response:
         - `code`: The status code of the request.
         - `status`: The status of the request.
@@ -237,6 +247,7 @@ This document provides the list of endpoints for the PhotoEditor server, which i
     - Return the keywords as search filters for the image filename.
     - Request Parameters:
         - `userId`: The user ID (same as the `ANDROID_ID`).
+        - `userAddress`: The public address of the user.
     - Response:
         - `code`: The status code of the request.
         - `status`: The status of the request.
@@ -292,7 +303,7 @@ This document provides the list of endpoints for the PhotoEditor server, which i
     - Verify the challenge signed by the user.
     - Request Body:
         - `signature`: The signature of the user.
-        - `publicAddress`: The public address of the user.
+        - `userAddress`: The public address of the user.
     - Response:
         - `code`: The status code of the request.
         - `status`: The status of the request.
